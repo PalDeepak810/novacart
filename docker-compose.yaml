@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: novacart-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-novacart}
+      POSTGRES_USER: ${DB_USER:-novacart_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-novacart_secret}
+    ports:
+      - ${DB_PORT:-5432}:5432
+    volumes:
+      - novacart_pgdata:/var/lib/postgresql/data
+
+volumes:
+  novacart_pgdata:
