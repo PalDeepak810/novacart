@@ -1,3 +1,4 @@
+
 spring:
   application:
     name: backend
@@ -6,16 +7,15 @@ spring:
     active: ${SPRING_PROFILES_ACTIVE:dev}
 
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:novacart}
-    username: ${DB_USER:-novacart_user}
-    password: ${DB_PASSWORD:-novacart_secret}
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:novacart}
+    username: ${DB_USER:novacart_user}
+    password: ${DB_PASSWORD:novacart_secret}
 
   jpa:
     open-in-view: false
     hibernate:
       ddl-auto: validate
       format-sql: true
-
 
   flyway:
     enabled: true

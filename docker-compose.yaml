@@ -8,7 +8,7 @@ services:
       POSTGRES_USER: ${DB_USER:-novacart_user}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-novacart_secret}
     ports:
-      - ${DB_PORT:-5432}:5432
+      - ${DB_PORT:-5433}:5432
     volumes:
       - novacart_pgdata:/var/lib/postgresql/data
 
